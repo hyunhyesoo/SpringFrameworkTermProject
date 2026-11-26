@@ -7,8 +7,8 @@
     <title>오늘의 디저트</title>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" th:href="@{/css/top.css}">
-    <link rel="stylesheet" th:href="@{/css/category.css}">
+    <link rel="stylesheet" th:href="@{/css/top.css(v=3)}">
+    <link rel="stylesheet" th:href="@{/css/category.css(v=3)}">
 </head>
 
 <body>
@@ -30,6 +30,13 @@
             <div class="navIcons">
                 <button class="iconBtn searchBtn" aria-label="필터"><span class="tuneIcon"></span></button>
                 <button class="iconBtn userBtn" aria-label="사용자"><span class="userIcon"></span></button>
+                <div class="authStatus" th:if="${loginMember != null}">
+                    <span><strong class="nicknameBadge" th:text="${loginMember.nickname}">사용자</strong>님</span>
+                    <a th:href="@{/logout}" class="authLink">로그아웃</a>
+                </div>
+                <div class="authStatus" th:if="${loginMember == null}">
+                    <a th:href="@{/login}" class="authLink">로그인</a>
+                </div>
             </div>
         </div>
     </nav>
@@ -41,11 +48,11 @@
         <aside class="left-sidebar">
             <h3 class="sidebar-title">카테고리 필터</h3>
             <ul class="filter-list">
-                <li><label><input type="radio" name="category" value="케이크"> 케이크</label></li>
+                <li><label><input type="radio" name="category" value="케이크&타르트"> 케이크&타르트</label></li>
                 <li><label><input type="radio" name="category" value="베이글&샌드위치"> 베이글&샌드위치</label></li>
-                <li><label><input type="radio" name="category" value="베이커리"> 베이커리</label></li>
+                <li><label><input type="radio" name="category" value="베이커리&구움과자"> 베이커리&구움과자</label></li>
                 <li><label><input type="radio" name="category" value="빙수&파르페"> 빙수&파르페</label></li>
-                <li><label><input type="radio" name="category" value="아이스크림"> 아이스크림</label></li>
+                <li><label><input type="radio" name="category" value="아이스크림&요거트"> 아이스크림&요거트</label></li>
                 <li><label><input type="radio" name="category" value="음료"> 음료</label></li>
             </ul>
 
@@ -62,11 +69,11 @@
             <section class="categorySection">
                 <h2 class="sectionTitle">원하는 카테고리를 확인해보세요!</h2>
                 <div class="categoryGrid">
-                    <div class="categoryCard" data-id="101" data-name="케이크" data-img="imgs/category_cake.png">
+                    <div class="categoryCard" data-id="101" data-name="케이크&타르트" data-img="imgs/category_cake.png">
                         <div class="categoryIcon">
-                            <img th:src="@{/imgs/category_cake.png}" alt="케이크 아이콘">
+                            <img th:src="@{/imgs/category_cake.png}" alt="케이크&타르트 아이콘">
                         </div>
-                        <h3>케이크</h3>
+                        <h3>케이크&타르트</h3>
                     </div>
                     <div class="categoryCard" data-id="102" data-name="베이글&샌드위치" data-img="imgs/category_bagel.png">
                         <div class="categoryIcon">
@@ -74,11 +81,11 @@
                         </div>
                         <h3>베이글&샌드위치</h3>
                     </div>
-                    <div class="categoryCard" data-id="103" data-name="베이커리" data-img="imgs/category_bakery.png">
+                    <div class="categoryCard" data-id="103" data-name="베이커리&구움과자" data-img="imgs/category_bakery.png">
                         <div class="categoryIcon">
-                            <img th:src="@{/imgs/category_bakery.png}" alt="베이커리 아이콘">
+                            <img th:src="@{/imgs/category_bakery.png}" alt="베이커리&구움과자 아이콘">
                         </div>
-                        <h3>베이커리</h3>
+                        <h3>베이커리&구움과자</h3>
                     </div>
                     <div class="categoryCard" data-id="104" data-name="빙수&파르페" data-img="imgs/category_bingsu.png">
                         <div class="categoryIcon">
@@ -86,11 +93,11 @@
                         </div>
                         <h3>빙수&파르페</h3>
                     </div>
-                    <div class="categoryCard" data-id="105" data-name="아이스크림" data-img="imgs/category_icecream.png">
+                    <div class="categoryCard" data-id="105" data-name="아이스크림&요거트" data-img="imgs/category_icecream.png">
                         <div class="categoryIcon">
-                            <img th:src="@{/imgs/category_icecream.png}" alt="아이스크림 아이콘">
+                            <img th:src="@{/imgs/category_icecream.png}" alt="아이스크림&요거트 아이콘">
                         </div>
-                        <h3>아이스크림</h3>
+                        <h3>아이스크림&요거트</h3>
                     </div>
                     <div class="categoryCard" data-id="106" data-name="음료" data-img="imgs/category_drink.png">
                         <div class="categoryIcon">

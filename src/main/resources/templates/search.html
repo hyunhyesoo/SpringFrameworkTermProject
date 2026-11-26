@@ -7,8 +7,8 @@
   <title>오늘의 디저트</title>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-  <link rel="stylesheet" th:href="@{/css/top.css}">
-  <link rel="stylesheet" th:href="@{/css/search.css}">
+  <link rel="stylesheet" th:href="@{/css/top.css(v=3)}">
+  <link rel="stylesheet" th:href="@{/css/search.css(v=3)}">
 </head>
 
 <body>
@@ -30,6 +30,13 @@
       <div class="navIcons">
         <button class="iconBtn searchBtn" aria-label="필터"><span class="tuneIcon"></span></button>
         <button class="iconBtn userBtn" aria-label="사용자"><span class="userIcon"></span></button>
+        <div class="authStatus" th:if="${loginMember != null}">
+          <span><strong class="nicknameBadge" th:text="${loginMember.nickname}">사용자</strong>님</span>
+          <a th:href="@{/logout}" class="authLink">로그아웃</a>
+        </div>
+        <div class="authStatus" th:if="${loginMember == null}">
+          <a th:href="@{/login}" class="authLink">로그인</a>
+        </div>
       </div>
     </div>
   </nav>
@@ -41,11 +48,11 @@
     <aside class="left-sidebar">
       <h3 class="sidebar-title">카테고리 필터</h3>
       <ul class="filter-list">
-        <li><label><input type="radio" name="category" value="케이크"> 케이크</label></li>
+        <li><label><input type="radio" name="category" value="케이크&타르트"> 케이크&타르트</label></li>
         <li><label><input type="radio" name="category" value="베이글&샌드위치"> 베이글&샌드위치</label></li>
-        <li><label><input type="radio" name="category" value="베이커리"> 베이커리</label></li>
+        <li><label><input type="radio" name="category" value="베이커리&구움과자"> 베이커리&구움과자</label></li>
         <li><label><input type="radio" name="category" value="빙수&파르페"> 빙수&파르페</label></li>
-        <li><label><input type="radio" name="category" value="아이스크림"> 아이스크림</label></li>
+        <li><label><input type="radio" name="category" value="아이스크림&요거트"> 아이스크림&요거트</label></li>
         <li><label><input type="radio" name="category" value="음료"> 음료</label></li>
       </ul>
 
@@ -62,6 +69,9 @@
       <!-- 검색 결과 상단 타이틀 -->
       <div class="search-header">
         <h2 id="pageTitle" th:text="${titleStr}">전체 디저트</h2>
+        <p th:if="${hasExcludes}" style="color: #d9534f; font-size: 14px; margin-top: -8px; margin-bottom: 18px;">
+          ※ 안전한 디저트 추천을 위해, 일반 레시피 및 제조 공정상 해당 성분이 포함될 가능성이 있는 메뉴(반죽 내 유제품 등)까지 엄격하게 제외된 결과입니다.
+        </p>
       </div>
 
       <main class="main-container">
@@ -69,6 +79,9 @@
           <img th:src="@{'/' + ${dessert.image}}" th:alt="${dessert.name}">
           <h3 th:text="${dessert.name}">디저트 이름</h3>
         </div>
+        <p th:if="${#lists.isEmpty(desserts)}" style="text-align: center; width: 100%; margin-top: 60px; font-size: 20px; color: #888;">
+          선택하신 조건을 모두 만족하는 디저트가 없습니다. 다른 검색어나 필터를 선택해 보세요!
+        </p>
       </main>
     </div>
 

@@ -24,7 +24,7 @@ public class SecurityConfig {
             .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin())) // H2 콘솔 프레임 허용
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
-                    "/", "/intro", "/category", "/search", "/filter", "/month", "/detail/**", "/favorite",
+                    "/", "/home", "/presentation", "/intro", "/category", "/search", "/filter", "/month", "/detail/**", "/favorite",
                     "/login", "/loginfailed", "/signup", "/logout",
                     "/api/**", "/h2-console/**",
                     "/css/**", "/js/**", "/imgs/**"

@@ -42,13 +42,13 @@ body {
 .searchBar {
   order: 2;
   position: absolute;
-  left: 50%;
+  left: 46%;
   top: 50%;
   transform: translate(-50%, -50%);
-  /* 좌측 로고 영역(360px) 및 우측 메뉴 영역(470px)과의 겹침을 방지하기 위한 반응형 너비 설정 */
-  width: calc(100% - 900px);
-  max-width: 900px; /* 최대 가로 길이를 780px에서 900px로 상향 */
-  min-width: 320px;
+  /* 좌측 로고 영역 및 우측 메뉴+로그인 영역과의 겹침을 완전히 방지 */
+  width: calc(100% - 1020px);
+  max-width: 760px;
+  min-width: 280px;
   margin: 0;
   z-index: 10;
 }
@@ -124,6 +124,38 @@ body {
 
 .menuIcon::before {
   content: 'menu';
+}
+
+.authStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+
+.authStatus .nicknameBadge {
+  color: #ff5e5e;
+  font-weight: 700;
+}
+
+.authStatus .authLink {
+  text-decoration: none;
+  color: #333;
+  background-color: #fff;
+  border: 1px solid #ffb8b8;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.authStatus .authLink:hover {
+  background-color: #ff7b7b;
+  color: #fff;
 }
 
 @media (max-width: 767px) {
@@ -264,17 +296,21 @@ body {
 }
 
 .left-sidebar {
-  flex: 0 0 200px;
+  flex: 0 0 220px;
+  width: 220px;
+  box-sizing: border-box;
   background-color: #f9f9f9;
-  padding: 20px;
+  padding: 20px 16px;
   border-radius: 12px;
   border: 1px solid #eee;
 }
 
 .right-sidebar {
-  flex: 0 0 200px;
+  flex: 0 0 220px;
+  width: 220px;
+  box-sizing: border-box;
   background-color: #f9f9f9;
-  padding: 20px;
+  padding: 20px 16px;
   border-radius: 12px;
   border: 1px solid #eee;
 }
@@ -328,9 +364,11 @@ body {
   align-items: center;
   text-decoration: none;
   color: #333;
-  font-size: 14px;
+  font-size: 13.5px;
   text-align: center;
-  padding: 10px;
+  padding: 10px 8px;
+  width: 100%;
+  box-sizing: border-box;
   background-color: #fff;
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -345,6 +383,18 @@ body {
   width: 100%;
   border-radius: 6px;
   margin-bottom: 8px;
+}
+
+.recent-item span {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: keep-all;
+  font-size: 13.5px;
+  letter-spacing: -0.3px;
+  line-height: 1.4;
 }
 
 @media (max-width: 1024px) {
@@ -379,15 +429,183 @@ body {
   box-sizing: border-box;
   background-color: #ffeaea;
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: 8px 10px;
   color: #333;
   text-decoration: none;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 13.5px;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: background-color 0.2s, transform 0.2s;
 }
 
 .top-desserts-sidebar li a:hover {
   background-color: #ffdada;
   transform: translateX(4px);
+}
+
+/* ==========================================================================
+   🍠 11월 고구마 테마 (Warm Butter Yellow & Soft Caramel Brown 팔레트)
+   - 기존 흰색(#fff) 배경은 그대로 유지하고, 연분홍색/코랄 포인트 영역만 포근한 고구마·라떼 톤으로 전환
+   ========================================================================== */
+body.theme-sweet-potato .navbar {
+  background-color: #faecc8 !important; /* 포근한 고구마 크림 옐로우-베이지 */
+  border-bottom-color: #eedbb0 !important;
+}
+
+body.theme-sweet-potato .authStatus .nicknameBadge {
+  color: #a65e2e !important;
+}
+
+body.theme-sweet-potato .authStatus .authLink {
+  border-color: #d6b283 !important;
+  color: #5c3a21 !important;
+}
+
+body.theme-sweet-potato .authStatus .authLink:hover {
+  background-color: #b87333 !important;
+  color: #fff !important;
+}
+
+body.theme-sweet-potato .sidebar-title {
+  border-bottom-color: #ebd39f !important;
+}
+
+body.theme-sweet-potato .top-desserts-sidebar li a {
+  background-color: #fdf3d7 !important;
+  color: #4a3219 !important;
+}
+
+body.theme-sweet-potato .top-desserts-sidebar li a:hover {
+  background-color: #f6e2b3 !important;
+}
+
+/* 홈 화면 (home.css) 연분홍 요소들 -> 고구마 크림 옐로우 & 소프트 브라운 */
+body.theme-sweet-potato .recommended {
+  background-image: url('../imgs/recommended_montblanc.png') !important;
+  transition: background-image 0.4s ease-in-out;
+}
+
+body.theme-sweet-potato .top5 {
+  background-color: #fffdf8 !important;
+  border-color: #efdcb4 !important;
+  box-shadow: 0 4px 15px rgba(180, 120, 60, 0.07) !important;
+}
+
+body.theme-sweet-potato .top-desserts li a {
+  background-color: #fdf3d7 !important;
+  color: #4a3219 !important;
+}
+
+body.theme-sweet-potato .top-desserts li a:hover {
+  background-color: #f5e0ae !important;
+  box-shadow: 0 4px 10px rgba(180, 120, 60, 0.16) !important;
+}
+
+body.theme-sweet-potato .comment-event {
+  background: linear-gradient(135deg, #fffcf2 0%, #faecc8 100%) !important;
+  border-color: #ebd5a7 !important;
+  box-shadow: 0 4px 15px rgba(180, 120, 60, 0.06) !important;
+}
+
+body.theme-sweet-potato .comment-event h3 {
+  color: #a65e2e !important;
+}
+
+/* 상세 페이지 (detail.css) 연분홍 요소들 -> 고구마 크림 옐로우 & 소프트 브라운 */
+body.theme-sweet-potato .product {
+  background-color: #fffbf0 !important;
+}
+
+body.theme-sweet-potato .favoriteBtn {
+  color: #e0b673 !important;
+}
+
+body.theme-sweet-potato .favoriteBtn:hover {
+  color: #b87333 !important;
+}
+
+body.theme-sweet-potato .infoCard {
+  background-color: rgba(190, 135, 70, 0.06) !important;
+  border-color: #edd9b4 !important;
+}
+
+body.theme-sweet-potato .infoIcon {
+  color: #b87333 !important;
+}
+
+body.theme-sweet-potato .likeBtn,
+body.theme-sweet-potato .commentBtn {
+  background-color: rgba(190, 135, 70, 0.08) !important;
+  border-color: rgba(184, 115, 51, 0.28) !important;
+  color: #a65e2e !important;
+}
+
+body.theme-sweet-potato .likeBtn:hover,
+body.theme-sweet-potato .commentBtn:hover {
+  background-color: #b87333 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 10px rgba(184, 115, 51, 0.22) !important;
+}
+
+body.theme-sweet-potato .commentSection {
+  border-top-color: #c88a4b !important;
+}
+
+body.theme-sweet-potato .commentCount {
+  color: #b87333 !important;
+}
+
+body.theme-sweet-potato .commentInputForm button,
+body.theme-sweet-potato .inlineSaveBtn {
+  background-color: #b87333 !important;
+}
+
+body.theme-sweet-potato .commentInputForm button:hover,
+body.theme-sweet-potato .inlineSaveBtn:hover {
+  background-color: #9c5e25 !important;
+}
+
+body.theme-sweet-potato .commentInputForm textarea:focus,
+body.theme-sweet-potato .inlineEditTextarea {
+  border-color: #c88a4b !important;
+}
+
+/* 필터/검색/마이페이지/로그인 화면의 연분홍 포인트들 */
+body.theme-sweet-potato .applyBtn,
+body.theme-sweet-potato .btn-coral {
+  background-color: #b87333 !important;
+}
+
+body.theme-sweet-potato .applyBtn:hover,
+body.theme-sweet-potato .btn-coral:hover {
+  background-color: #9c5e25 !important;
+}
+
+body.theme-sweet-potato .auth-wrapper {
+  background-color: #fffcf5 !important;
+}
+
+body.theme-sweet-potato .auth-card {
+  border-color: #edd9b4 !important;
+  box-shadow: 0 8px 24px rgba(180, 120, 60, 0.08) !important;
+}
+
+body.theme-sweet-potato .auth-footer a {
+  color: #a65e2e !important;
+}
+
+body.theme-sweet-potato .checkIcon.active {
+  color: #b87333 !important;
+}
+
+body.theme-sweet-potato .card.selected {
+  border-color: #b87333 !important;
+  box-shadow: 0 4px 12px rgba(184, 115, 51, 0.18) !important;
+}
+
+body.theme-sweet-potato .themeOverlay {
+  border-color: rgba(184, 115, 51, 0.38) !important;
 }

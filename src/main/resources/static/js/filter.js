@@ -38,7 +38,7 @@ $(document).ready(function () {
       const optionText = $(this).text().trim();
 
       // 알레르기 여부이며 '해당 없음'이 아닌 경우 제외 항목으로 분류
-      if (categoryText === "알레르기 여부" && optionText !== "해당 없음") {
+      if (categoryText.startsWith("알레르기 여부") && optionText !== "해당 없음") {
         excludes.push(optionText);
       } else if (optionText !== "해당 없음") {
         includes.push(optionText);

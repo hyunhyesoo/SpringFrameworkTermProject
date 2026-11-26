@@ -412,3 +412,80 @@ body {
     .commentDeleteBtn:hover {
         text-decoration: underline;
     }
+
+    .commentEditBtn {
+        background: none;
+        border: none;
+        color: #666;
+        font-size: 15px;
+        cursor: pointer;
+        pointer-events: auto;
+        padding: 0;
+        margin: 0;
+    }
+
+    .commentEditBtn:hover {
+        color: #222;
+        text-decoration: underline;
+    }
+
+    .inlineEditBox {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .inlineEditTextarea {
+        width: 100%;
+        min-height: 80px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #ff7b7b;
+        font-family: inherit;
+        font-size: 19px;
+        line-height: 1.5;
+        resize: vertical;
+        box-sizing: border-box;
+    }
+
+    .inlineEditTextarea:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(255, 123, 123, 0.2);
+    }
+
+    .inlineEditActions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .inlineSaveBtn {
+        background-color: #ff7b7b;
+        color: #fff;
+        border: none;
+        padding: 6px 18px;
+        border-radius: 16px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .inlineSaveBtn:hover {
+        background-color: #e56a6a;
+    }
+
+    .inlineCancelBtn {
+        background-color: #f0f0f0;
+        color: #555;
+        border: none;
+        padding: 6px 18px;
+        border-radius: 16px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .inlineCancelBtn:hover {
+        background-color: #e0e0e0;
+    }

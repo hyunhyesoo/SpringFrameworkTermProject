@@ -24,10 +24,34 @@ body {
     content: "";
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
+    background: url('../imgs/sweet_potato_theme_banner.png') no-repeat center center;
+    background-size: cover;
+    z-index: 1;
+    transition: background-image 0.4s ease-in-out;
+}
+
+.themeSection.peach-mode::before {
     background: url('../imgs/theme_banner.png') no-repeat center center;
     background-size: cover;
-    /* 블러 제거하여 사진의 쨍한 색감과 디테일 살림 */
-    z-index: 1;
+}
+
+.monthSwitchBtn {
+    display: none; /* 실제 서비스 화면에서는 버튼을 노출하지 않고, /presentation 발표 시연 시에만 표시 */
+    background-color: #fff4ec;
+    color: #7a4b2a;
+    border: 1px solid #e6c5ad;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.monthSwitchBtn:hover {
+    background-color: #ff7b7b;
+    color: #fff;
+    border-color: #ff7b7b;
 }
 
 /* 중앙 화이트 카드 오버레이 */

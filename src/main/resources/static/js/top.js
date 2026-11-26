@@ -1,4 +1,28 @@
   $(document).ready(function () {
+    // --- 0-1. 월별 시즌 테마(고구마 옐로우·브라운 / 복숭아 파스텔 핑크) 전역 색상 모드 동기화 ---
+    function syncGlobalThemeColor() {
+      const mode = localStorage.getItem("monthlyThemeMode") || "sweet_potato";
+      if (mode === "peach") {
+        $("body").removeClass("theme-sweet-potato").addClass("theme-peach");
+      } else {
+        $("body").removeClass("theme-peach").addClass("theme-sweet-potato");
+      }
+    }
+    syncGlobalThemeColor();
+    window.syncGlobalThemeColor = syncGlobalThemeColor;
+
+    // 모든 페이지에서 키보드 숫자 1(복숭아 핑크 테마) / 2(11월 고구마 옐로우·브라운 테마) 단축키로 즉시 전환 가능
+    $(document).on("keydown", function (e) {
+      if ($(e.target).is("input, textarea")) return;
+      if (e.key === "1") {
+        localStorage.setItem("monthlyThemeMode", "peach");
+        syncGlobalThemeColor();
+      } else if (e.key === "2") {
+        localStorage.setItem("monthlyThemeMode", "sweet_potato");
+        syncGlobalThemeColor();
+      }
+    });
+
     $(".goIntro").click(function (e) {
       e.preventDefault();
       window.location.href = "/intro";
@@ -93,8 +117,9 @@
       }
     }
     
-    // 페이지 로드 시 즉시 렌더링
+    // 페이지 로드 시 즉시 렌더링 및 전역 함수 노출
     renderRecentViews();
+    window.renderRecentViews = renderRecentViews;
   
     // 뒤로가기(BFCache) 시에도 최근 본 디저트 업데이트를 위해 pageshow 이벤트 사용
     $(window).on('pageshow', function(event) {

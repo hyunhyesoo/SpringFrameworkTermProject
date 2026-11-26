@@ -30,6 +30,13 @@
       <div class="navIcons">
         <button class="iconBtn searchBtn" aria-label="필터"><span class="tuneIcon"></span></button>
         <button class="iconBtn userBtn" aria-label="사용자"><span class="userIcon"></span></button>
+        <div class="authStatus" th:if="${loginMember != null}">
+          <span><strong class="nicknameBadge" th:text="${loginMember.nickname}">사용자</strong>님</span>
+          <a th:href="@{/logout}" class="authLink">로그아웃</a>
+        </div>
+        <div class="authStatus" th:if="${loginMember == null}">
+          <a th:href="@{/login}" class="authLink">로그인</a>
+        </div>
       </div>
     </div>
   </nav>
@@ -37,7 +44,10 @@
   <!-- 상단: 이달의 테마 + 인기 디저트 TOP5 -->
   <section class="topContainer">
     <div class="topMain">
-      <div class="theme">
+      <div class="theme" id="mainThemeBanner">
+        <button type="button" class="themeSwitchBtn" id="themeSwitchBtn" title="시연용 월별 테마 전환 (단축키: 1 복숭아 / 2 고구마)">
+          🍠 11월 테마 (고구마) ⇄ 🍑 7월 테마 (복숭아)
+        </button>
       </div>
       <div class="top5">
         <h3>오늘의 인기 디저트 TOP5</h3>

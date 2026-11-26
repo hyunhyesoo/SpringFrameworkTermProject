@@ -29,6 +29,13 @@
       <div class="navIcons">
         <button class="iconBtn searchBtn" aria-label="필터"><span class="tuneIcon"></span></button>
         <button class="iconBtn userBtn" aria-label="사용자"><span class="userIcon"></span></button>
+        <div class="authStatus" th:if="${loginMember != null}">
+          <span><strong class="nicknameBadge" th:text="${loginMember.nickname}">사용자</strong>님</span>
+          <a th:href="@{/logout}" class="authLink">로그아웃</a>
+        </div>
+        <div class="authStatus" th:if="${loginMember == null}">
+          <a th:href="@{/login}" class="authLink">로그인</a>
+        </div>
       </div>
     </div>
   </nav>

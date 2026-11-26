@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>검색 결과</title>
+  <title>이달의 테마 - 오늘의 디저트</title>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
   <link rel="stylesheet" href="css/top.css">
@@ -29,47 +29,92 @@
       <div class="navIcons">
         <button class="iconBtn searchBtn" aria-label="필터"><span class="tuneIcon"></span></button>
         <button class="iconBtn userBtn" aria-label="사용자"><span class="userIcon"></span></button>
+        <div class="authStatus" th:if="${loginMember != null}">
+          <span><strong class="nicknameBadge" th:text="${loginMember.nickname}">사용자</strong>님</span>
+          <a th:href="@{/logout}" class="authLink">로그아웃</a>
+        </div>
+        <div class="authStatus" th:if="${loginMember == null}">
+          <a th:href="@{/login}" class="authLink">로그인</a>
+        </div>
       </div>
     </div>
   </nav>
 
-
-  <section class="themeSection">
+  <section class="themeSection" id="monthThemeSection">
     <div class="themeOverlay">
-      <div class="dessertCards">
-        <!-- 1. 복숭아 케이크 -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+        <h3 id="monthThemeTitle" style="margin: 0; font-size: 22px; color: #7a4b2a; font-weight: 700;">
+          🍠 11월 이달의 테마: 포근한 고구마 &amp; 따뜻한 티타임
+        </h3>
+        <button type="button" id="monthSwitchBtn" class="monthSwitchBtn">
+          🍠 11월 테마 (고구마) ⇄ 🍑 7월 테마 (복숭아)
+        </button>
+      </div>
+
+      <!-- 1. 11월 포근한 고구마 테마 (고구마 디저트 3종 + 어울리는 음료 2종) -->
+      <div class="dessertCards" id="sweetPotatoThemeCards">
+        <div class="dessertCard">
+          <img src="imgs/sweet_potato_cheesecake.png" alt="군고구마 바스크 치즈케이크" />
+          <div class="cardContent">
+            <h3>군고구마 바스크 치즈케이크</h3>
+          </div>
+        </div>
+        <div class="dessertCard">
+          <img src="imgs/sweet_potato_brulee.png" alt="고구마 크림 브륄레" />
+          <div class="cardContent">
+            <h3>고구마 크림 브륄레</h3>
+          </div>
+        </div>
+        <div class="dessertCard">
+          <img src="imgs/sweet_potato_financiers.png" alt="자색고구마 휘낭시에" />
+          <div class="cardContent">
+            <h3>자색고구마 휘낭시에</h3>
+          </div>
+        </div>
+        <div class="dessertCard">
+          <img src="imgs/sweet_potato_latte.png" alt="따뜻한 고구마 라떼" />
+          <div class="cardContent">
+            <h3>따뜻한 고구마 라떼</h3>
+          </div>
+        </div>
+        <div class="dessertCard">
+          <img src="imgs/cinnamon_apple_tea.png" alt="시나몬 애플 블랙티" />
+          <div class="cardContent">
+            <h3>시나몬 애플 블랙티</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 7월 복숭아 피크닉 테마 (복숭아 디저트 3종 + 어울리는 음료 2종) -->
+      <div class="dessertCards" id="peachThemeCards" style="display: none;">
         <div class="dessertCard">
           <img src="imgs/peach_cake.png" alt="복숭아 케이크" />
           <div class="cardContent">
             <h3>복숭아 케이크</h3>
           </div>
         </div>
-        <!-- 2. 복숭아 에이드 -->
-        <div class="dessertCard">
-          <img src="imgs/peach_ade.png" alt="복숭아 에이드" />
-          <div class="cardContent">
-            <h3>복숭아 에이드</h3>
-          </div>
-        </div>
-        <!-- 3. 그릭모모 -->
         <div class="dessertCard">
           <img src="imgs/peach_greek_momo.png" alt="복숭아 그릭모모" />
           <div class="cardContent">
             <h3>복숭아 그릭모모</h3>
           </div>
         </div>
-        <!-- 4. 복숭아 케이크 (피그마 중복 재현) -->
         <div class="dessertCard">
-          <img src="imgs/peach_cake.png" alt="복숭아 케이크" />
+          <img src="imgs/peach_tart.png" alt="납작복숭아 타르트" />
           <div class="cardContent">
-            <h3>복숭아 케이크</h3>
+            <h3>납작복숭아 타르트</h3>
           </div>
         </div>
-        <!-- 5. 복숭아 케이크 (피그마 중복 재현) -->
         <div class="dessertCard">
-          <img src="imgs/peach_cake.png" alt="복숭아 케이크" />
+          <img src="imgs/peach_ade.png" alt="복숭아 에이드" />
           <div class="cardContent">
-            <h3>복숭아 케이크</h3>
+            <h3>복숭아 에이드</h3>
+          </div>
+        </div>
+        <div class="dessertCard">
+          <img src="imgs/peach_iced_tea.png" alt="피치 우롱 아이스티" />
+          <div class="cardContent">
+            <h3>피치 우롱 아이스티</h3>
           </div>
         </div>
       </div>

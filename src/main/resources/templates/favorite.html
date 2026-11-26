@@ -7,8 +7,8 @@
     <title>오늘의 디저트</title>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="css/top.css">
-    <link rel="stylesheet" href="css/favorite.css">
+    <link rel="stylesheet" th:href="@{/css/top.css(v=4)}">
+    <link rel="stylesheet" th:href="@{/css/favorite.css(v=4)}">
 </head>
 
 <body>
@@ -26,6 +26,13 @@
             <div class="navIcons">
                 <button class="iconBtn searchBtn" aria-label="필터"><span class="tuneIcon"></span></button>
                 <button class="iconBtn userBtn" aria-label="사용자"><span class="userIcon"></span></button>
+                <div class="authStatus" th:if="${loginMember != null}">
+                    <span><strong class="nicknameBadge" th:text="${loginMember.nickname}">사용자</strong>님</span>
+                    <a th:href="@{/logout}" class="authLink">로그아웃</a>
+                </div>
+                <div class="authStatus" th:if="${loginMember == null}">
+                    <a th:href="@{/login}" class="authLink">로그인</a>
+                </div>
             </div>
         </div>
     </nav>
@@ -40,30 +47,16 @@
     </div>
 
     <div class="cardGrid">
-        <div class="card">
+        <div class="card" th:each="fav : ${favorites}" th:data-name="${fav.dessert.name}">
             <div class="cardImage">
-                <span class="checkIcon material-icons">check_circle</span> <img src="imgs/glazed_donut.png" alt="글레이즈드 도넛">
+                <span class="checkIcon material-icons">check_circle</span>
+                <img th:src="@{'/' + ${fav.dessert.image}}" th:alt="${fav.dessert.name}">
             </div>
-            <h3>글레이즈드 도넛</h3>
+            <h3 th:text="${fav.dessert.name}">글레이즈드 도넛</h3>
         </div>
-        <div class="card">
-            <div class="cardImage">
-                <span class="checkIcon material-icons">check_circle</span> <img src="imgs/choco_donut.png" alt="초코코팅 도넛">
-            </div>
-            <h3>초코코팅 도넛</h3>
-        </div>
-        <div class="card">
-            <div class="cardImage">
-                <span class="checkIcon material-icons">check_circle</span> <img src="imgs/castella_donut.png" alt="카스테라 도넛">
-            </div>
-            <h3>카스테라 도넛</h3>
-        </div>
-        <div class="card">
-            <div class="cardImage">
-                <span class="checkIcon material-icons">check_circle</span> <img src="imgs/lemon_donut.png" alt="레몬필링 도넛">
-            </div>
-            <h3>레몬필링 도넛</h3>
-        </div>
+        <p th:if="${#lists.isEmpty(favorites)}" style="text-align:center; grid-column: 1 / -1; margin-top:50px; color:#888; font-size:18px;">
+            먹고싶어요 목록이 비어있습니다. 디저트 상세 페이지에서 별(★)을 눌러 추가해 보세요!
+        </p>
     </div>
   </section>
     <script src="js/top.js"></script>
